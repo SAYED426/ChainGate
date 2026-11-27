@@ -1,6 +1,6 @@
 import unittest
 
-from metadata import parse_metadata
+from chaingate.metadata import parse_metadata
 
 
 def bytecode(payload, prefix=b"\x60\x00"):

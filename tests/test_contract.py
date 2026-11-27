@@ -1,6 +1,6 @@
 import unittest
 
-from contract import byte_length, classify, get_code
+from chaingate.contract import byte_length, classify, get_code
 
 
 class ClassifyTest(unittest.TestCase):

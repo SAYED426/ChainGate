@@ -1,6 +1,6 @@
 import unittest
 
-from address import is_address
+from chaingate.address import is_address
 
 
 class IsAddressTest(unittest.TestCase):

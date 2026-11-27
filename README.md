@@ -13,7 +13,7 @@ Fetched bytecode is cached in `cache/` by address, so repeat lookups are free.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e ".[dev]"
 cp .env.example .env
 ```
 
@@ -28,11 +28,10 @@ Infura is only an example — a public endpoint works too. `.env` is gitignored 
 ## Use
 
 ```bash
-python3 main.py 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
+chaingate 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
 ```
 
 ```
-CACHE MISS
 address : 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
 type    : contract
 bytecode: 3124 bytes
@@ -42,7 +41,7 @@ metadata: {'bzzr0': True}
 A contract with a readable solc version:
 
 ```bash
-python3 main.py 0x1F98431c8aD98523631AE4a59f267346ea31F984
+chaingate 0x1F98431c8aD98523631AE4a59f267346ea31F984
 ```
 
 ```
@@ -59,19 +58,20 @@ Add `--no-metadata` to skip the metadata parser.
 The tests are offline — they use synthetic bytecode and need no RPC key.
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m pytest -q
 ```
 
 ## Layout
 
-| File | Purpose |
-|---|---|
-| `address.py` | Validate `0x`-prefixed addresses |
-| `rpc.py` | Minimal JSON-RPC client over `requests` |
-| `contract.py` | Fetch bytecode, classify the address, cache results |
-| `metadata.py` | Decode the CBOR metadata trailer |
-| `main.py` | CLI entry point |
-| `tests/` | Offline unit tests |
+```
+src/chaingate/
+  address.py    address validation
+  rpc.py        JSON-RPC client
+  contract.py   bytecode fetch, address classification, disk cache
+  metadata.py   CBOR metadata trailer decoder
+  cli.py        chaingate entry point
+tests/          offline unit tests
+```
 
 ## License
 

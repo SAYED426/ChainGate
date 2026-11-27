@@ -1,10 +1,10 @@
-"""Command-line entry point for ChainGate."""
+"""Command-line entry point: chaingate <address>."""
 
 import argparse
 
-from address import is_address
-from contract import byte_length, classify, get_code_cached
-from metadata import parse_metadata
+from .address import is_address
+from .contract import byte_length, classify, get_code_cached
+from .metadata import parse_metadata
 
 
 def main():
@@ -30,7 +30,3 @@ def main():
     print("bytecode: %d bytes" % byte_length(code))
     if not args.no_metadata:
         print("metadata: %s" % parse_metadata(code))
-
-
-if __name__ == "__main__":
-    main()
